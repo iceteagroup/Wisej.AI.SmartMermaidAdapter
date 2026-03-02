@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>$(NetFxVersion)</TargetFrameworks>
+		<IncludeBuildOutput>false</IncludeBuildOutput>
+		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<RunPostBuildEvent>Always</RunPostBuildEvent>
+		<PackageId>Wisej-4-AI-SmartMermaidAdapter</PackageId>
+		<Product>Wisej-AI</Product>
+		<Version>$(FileVersion)</Version>
+		<PackageLicenseFile>EULA-3.2.txt</PackageLicenseFile>
+		<PackageOutputPath>..\artifacts</PackageOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Wisej-4" Version="4.0.*" NoWarn="NU1605" />
+		<PackageReference Include="Wisej-4-AI" Version="4.0.*" NoWarn="NU1605" />
+		<PackageReference Include="Wisej-4-Mermaid" Version="4.0.*-*" NoWarn="NU1605" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- EULA -->
+		<None Include="EULA-3.2.txt" Pack="true" PackagePath="" />
+
+		<!-- Wisej.AI.SmartMermaidAdapter -->
+		<None Include="$(ProjectDir)..\Wisej.AI.SmartMermaidAdapter\bin\$(Configuration)\$(NetFxVersion)\Wisej.AI.SmartMermaidAdapter.dll" Pack="true" PackagePath="lib\$(NetFxVersion)" />
+		<None Include="$(ProjectDir)..\Wisej.AI.SmartMermaidAdapter\bin\$(Configuration)\$(NetCoreVersion)\Wisej.AI.SmartMermaidAdapter.dll" Pack="true" PackagePath="lib\$(NetCoreVersion)" />
+		<None Remove="C:\Projects\Wisej\GitHub\Wisej.AI\4.0\Wisej.AI.SmartMermaidAdapter\Wisej.AI.SmartMermaidAdapter.Package\..\Wisej.AI.CommonTools\bin\Debug\net48\Wisej.AI.SmartMermaidAdapter.dll" />
+		<None Remove="C:\Projects\Wisej\GitHub\Wisej.AI\4.0\Wisej.AI.SmartMermaidAdapter\Wisej.AI.SmartMermaidAdapter.Package\..\Wisej.AI.CommonTools\bin\Debug\net8.0\Wisej.AI.SmartMermaidAdapter.dll" />
+
+	</ItemGroup>
+
+	<Target Name="CopyWisejArtifacts" AfterTargets="Build">
+		<Copy SourceFiles="$(SolutionDir)Wisej.AI.SmartMermaidAdapter\bin\$(Configuration)\$(NetFxVersion)\Wisej.AI.SmartMermaidAdapter.dll" DestinationFolder="$(SolutionDir)artifacts\bin\$(NetFxVersion)\" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" />
+		<Copy SourceFiles="$(SolutionDir)Wisej.AI.SmartMermaidAdapter\bin\$(Configuration)\$(NetCoreVersion)\Wisej.AI.SmartMermaidAdapter.dll" DestinationFolder="$(SolutionDir)artifacts\bin\$(NetCoreVersion)\" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" />
+	</Target>
+
+</Project>
