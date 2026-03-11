@@ -47,6 +47,7 @@ namespace Wisej.AI.Adapters
 		/// </summary>
 		public SmartMermaidAdapter() : this(null)
 		{
+			_prompt = new SmartPrompt("[SmartMermaidAdapter.Prompt]");
 		}
 
 		/// <summary>
@@ -129,7 +130,7 @@ namespace Wisej.AI.Adapters
 
 				if (!String.IsNullOrEmpty(text))
 				{
-					var session = CreateSession();
+					var session = CreateSession(_prompt);
 					return await GenerateDiagram(mermaid, text, session);
 				}
 			}
@@ -146,13 +147,13 @@ namespace Wisej.AI.Adapters
 
 			Message response = new Message();
 			ValidationResult validation = null;
-			for (int i = 0, m = this.MaxIterations = 0; i < m; i++)
+			for (int i = 0, m = this.MaxIterations; i < m; i++)
 			{
 				response = await session.AskAsync(text);
 
 				// validate the diagram.
 				validation = await mermaid.ValidateAsync(response.Text);
-				if (validation.OK)
+				if (validation.Valid)
 				{
 					mermaid.Diagram = response.Text;
 					return response;
@@ -160,7 +161,7 @@ namespace Wisej.AI.Adapters
 			}
 
 			// if we are here, validation failed.
-			OnError(new ErrorEventArgs(mermaid, validation.Error));
+			OnError(new ErrorEventArgs(mermaid, validation.Message));
 
 			return response;
 		}
