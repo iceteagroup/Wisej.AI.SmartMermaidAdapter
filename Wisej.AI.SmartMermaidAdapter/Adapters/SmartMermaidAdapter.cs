@@ -37,7 +37,7 @@ namespace Wisej.AI.Adapters
 	/// diagrams in applications.</remarks>
 	[ApiCategory("SmartAdapter")]
 	[Extends(typeof(Mermaid), allowMultiple: false)]
-	[Description("Enhances a ChartJS control with several AI features.")]
+	[Description("Enhances a Mermaid control with several AI features.")]
 	public class SmartMermaidAdapter : SmartAdapter
 	{
 		private SmartPrompt _prompt;
@@ -147,8 +147,11 @@ namespace Wisej.AI.Adapters
 
 			Message response = new Message();
 			ValidationResult validation = null;
+			mermaid.ShowLoader = true;
+
 			for (int i = 0, m = this.MaxIterations; i < m; i++)
 			{
+
 				response = await session.AskAsync(text);
 
 				// validate the diagram.
@@ -156,12 +159,14 @@ namespace Wisej.AI.Adapters
 				if (validation.Valid)
 				{
 					mermaid.Diagram = response.Text;
+					mermaid.ShowLoader = false;
 					return response;
 				}
 			}
 
 			// if we are here, validation failed.
 			OnError(new ErrorEventArgs(mermaid, validation.Message));
+			mermaid.ShowLoader = false;
 
 			return response;
 		}
