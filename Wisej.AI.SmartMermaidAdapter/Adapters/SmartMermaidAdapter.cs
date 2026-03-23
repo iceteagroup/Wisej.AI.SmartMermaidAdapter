@@ -37,7 +37,7 @@ namespace Wisej.AI.Adapters
 	/// diagrams in applications.</remarks>
 	[ApiCategory("SmartAdapter")]
 	[Extends(typeof(Mermaid), allowMultiple: false)]
-	[Description("Enhances a ChartJS control with several AI features.")]
+	[Description("Enhances a Mermaid control with several AI features.")]
 	public class SmartMermaidAdapter : SmartAdapter
 	{
 		private SmartPrompt _prompt;
@@ -47,6 +47,7 @@ namespace Wisej.AI.Adapters
 		/// </summary>
 		public SmartMermaidAdapter() : this(null)
 		{
+			_prompt = new SmartPrompt("[SmartMermaidAdapter.Prompt]");
 		}
 
 		/// <summary>
@@ -129,7 +130,7 @@ namespace Wisej.AI.Adapters
 
 				if (!String.IsNullOrEmpty(text))
 				{
-					var session = CreateSession();
+					var session = CreateSession(_prompt);
 					return await GenerateDiagram(mermaid, text, session);
 				}
 			}
@@ -146,21 +147,26 @@ namespace Wisej.AI.Adapters
 
 			Message response = new Message();
 			ValidationResult validation = null;
-			for (int i = 0, m = this.MaxIterations = 0; i < m; i++)
+			mermaid.ShowLoader = true;
+
+			for (int i = 0, m = this.MaxIterations; i < m; i++)
 			{
+
 				response = await session.AskAsync(text);
 
 				// validate the diagram.
 				validation = await mermaid.ValidateAsync(response.Text);
-				if (validation.OK)
+				if (validation.Valid)
 				{
 					mermaid.Diagram = response.Text;
+					mermaid.ShowLoader = false;
 					return response;
 				}
 			}
 
 			// if we are here, validation failed.
-			OnError(new ErrorEventArgs(mermaid, validation.Error));
+			OnError(new ErrorEventArgs(mermaid, validation.Message));
+			mermaid.ShowLoader = false;
 
 			return response;
 		}
