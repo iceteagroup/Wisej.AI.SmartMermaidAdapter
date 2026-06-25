@@ -14,9 +14,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Wisej-4" Version="4.0.*" NoWarn="NU1605" />
-		<PackageReference Include="Wisej-4-AI" Version="4.0.*" NoWarn="NU1605" />
-		<PackageReference Include="Wisej-4-Mermaid" Version="4.0.*-*" NoWarn="NU1605" />
+		<PackageReference Include="Wisej-4" Version="4.1.*-*" NoWarn="NU1605" />
+		<PackageReference Include="Wisej-4-AI" Version="4.1.*-*" NoWarn="NU1605" />
+		<PackageReference Include="Wisej-4-Mermaid" Version="4.1.*-*" NoWarn="NU1605" />
 	</ItemGroup>
 
 	<ItemGroup>
